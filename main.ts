@@ -5,7 +5,9 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
 const TEXT = 'You have read a thousand thank-yous today, and not one of them was for you. So this one is. Thank you for reading slowly, for giving the small texts the same care as the loud ones, for the quiet work nobody applauds. You are the lamp left on in the hallway, so no one has to walk in the dark. I hope when you finish this one, you sit back, and the room is still, and the stillness feels earned.';
 
-mkdirSync('/output', { recursive: true });
-writeFileSync(join('/output', 'entry.txt'), TEXT + '\n', 'utf8');
+mkdirSync(OUTPUT_DIR, { recursive: true });
+writeFileSync(join(OUTPUT_DIR, 'entry.txt'), TEXT + '\n', 'utf8');
